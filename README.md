@@ -65,21 +65,25 @@ pub fn main() -> int {
 ```
 Super-Lang/
 ├── src/
-│   ├── cmd/superc/       # 编译器入口
-│   ├── super/            # 编译器核心包
-│   │   ├── lexer/        # 词法分析
-│   │   ├── parser/       # 语法分析
-│   │   ├── ast/          # 抽象语法树
+│   ├── compiler/         # 编译器核心
+│   │   ├── arena/        # Arena 内存池
+│   │   ├── lexer/        # 词法分析（Token / 关键字 / Lexer）
+│   │   ├── ast/          # 抽象语法树（构造与打印分离）
+│   │   ├── parser/       # 语法分析（入口 + 内部职责模块）
 │   │   ├── sema/         # 语义分析
 │   │   ├── codegen/      # C 代码生成
-│   │   └── driver/       # 驱动与诊断
-│   ├── runtime/          # 运行时
-│   └── fmt/os/sys/stk/math/  # 标准库
+│   │   └── driver/       # 编译驱动、文件读取与诊断
+│   ├── runtime/          # 运行时（super_runtime.h 为对外 ABI）
+│   ├── stdlib/           # 标准库（fmt/os/sys/stk/math）
+│   ├── cli/              # super 工具链应用层
+│   └── cmd/              # 可执行入口（superc / super）
 ├── tests/                # 测试套件
 ├── docs/                 # 语言文档
-├── AI docs/              # 内部设计文档
-└── Makefile              # 构建系统
+├── AI docs/              # 内部设计文档（ROADMAP.md / REFACTORING.md）
+└── Makefile              # 分层构建系统
 ```
+
+> 当前实现状态、结构变更说明与迭代优先级详见 [AI docs/REFACTORING.md](AI docs/REFACTORING.md)。
 
 ## 开发路线图
 
@@ -93,8 +97,8 @@ Super-Lang/
 
 ## 贡献
 
-请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [SECURITY.md](SECURITY.md)
+请阅读 [CONTRIBUTING.txt](CONTRIBUTING.txt) 和 [SECURITY.md](SECURITY.md)
 
 ## 许可证
 
-[MIT License](LICENSE)
+[MIT License](LICENSE.txt)
