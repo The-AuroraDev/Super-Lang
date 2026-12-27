@@ -21,6 +21,9 @@ meson-logs/
 *.swp
 *.swo
 
+# WorkBuddy local state
+.workbuddy/
+
 # OS
 .DS_Store
 Thumbs.db
