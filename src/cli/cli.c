@@ -1,15 +1,12 @@
 #include "cli/cli.h"
-#include "compiler/lexer/lexer.h"
-#include "compiler/arena/arena.h"
-#include "compiler/parser/parser.h"
-#include "compiler/sema/sema.h"
-#include "compiler/codegen/cgen.h"
 #include "compiler/driver/driver.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
 #include <sys/stat.h>
+#ifdef _WIN32
+#include <direct.h>
+#endif
 
 #ifndef VERSION
 #define VERSION "0.0.1"

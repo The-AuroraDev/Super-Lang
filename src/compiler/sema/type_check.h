@@ -1,9 +1,8 @@
 #ifndef SUPER_TYPE_CHECK_H
 #define SUPER_TYPE_CHECK_H
 
-#include "compiler/arena/arena.h"
-#include "compiler/ast/ast.h"
+#include "compiler/sema/sema.h"
 
-bool type_check(Arena *arena, AstNode *file);
+bool type_check(Sema *sema, AstNode *file);
 
 #endif

@@ -1,9 +1,8 @@
 #ifndef SUPER_CGEN_TYPES_H
 #define SUPER_CGEN_TYPES_H
 
-#include "compiler/arena/arena.h"
-#include "compiler/ast/ast.h"
+#include "compiler/codegen/cgen.h"
 
-void cgen_type(Arena *arena, AstNode *type);
+void cgen_type(CGen *cgen, AstNode *type);
 
 #endif

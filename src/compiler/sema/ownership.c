@@ -1,7 +1,7 @@
 #include "compiler/sema/ownership.h"
 
-bool ownership_analyze(Arena *arena, AstNode *file) {
-    (void)arena;
+bool ownership_analyze(Sema *sema, AstNode *file) {
+    (void)sema;
     (void)file;
     return true;
 }

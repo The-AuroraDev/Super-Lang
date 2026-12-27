@@ -44,6 +44,7 @@ void cli_free(CliConfig *config);
 int cli_execute(CliConfig *config);
 void cli_print_help(void);
 void cli_print_version(void);
+void cli_set_language(bool chinese);
 
 #ifdef __cplusplus
 }

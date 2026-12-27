@@ -1,4 +1,5 @@
 #include "compiler/driver/driver.h"
+#include "compiler/driver/file_util.h"
 #include "compiler/lexer/lexer.h"
 #include "compiler/parser/parser.h"
 #include "compiler/sema/sema.h"
@@ -8,18 +9,12 @@
 #include <stdlib.h>
 
 int driver_run(DriverConfig *config) {
-    FILE *f = fopen(config->input_file, "rb");
-    if (!f) {
+    size_t len = 0;
+    char *source = source_file_read(config->input_file, &len);
+    if (!source) {
         fprintf(stderr, "Failed to open input file: %s\n", config->input_file);
         return 1;
     }
-    fseek(f, 0, SEEK_END);
-    long len = ftell(f);
-    fseek(f, 0, SEEK_SET);
-    char *source = malloc(len + 1);
-    fread(source, 1, len, f);
-    source[len] = '\0';
-    fclose(f);
 
     Arena *arena = arena_new(0);
     Lexer *lexer = lexer_new(arena, source, len);

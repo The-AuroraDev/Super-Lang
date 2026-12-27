@@ -99,6 +99,7 @@ CODEGEN_SRCS = $(COMPILER_DIR)/codegen/cgen.c \
                $(COMPILER_DIR)/codegen/cgen_stmt.c
 
 DRIVER_SRCS = $(COMPILER_DIR)/driver/driver.c \
+              $(COMPILER_DIR)/driver/file_util.c \
               $(COMPILER_DIR)/driver/diagnostics.c
 
 COMPILER_SRCS = $(ARENA_SRCS) $(TOKEN_SRCS) $(LEXER_SRCS) $(AST_SRCS) \

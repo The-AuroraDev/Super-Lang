@@ -1,9 +1,8 @@
 #ifndef SUPER_OWNERSHIP_H
 #define SUPER_OWNERSHIP_H
 
-#include "compiler/arena/arena.h"
-#include "compiler/ast/ast.h"
+#include "compiler/sema/sema.h"
 
-bool ownership_analyze(Arena *arena, AstNode *file);
+bool ownership_analyze(Sema *sema, AstNode *file);
 
 #endif
