@@ -16,61 +16,35 @@ env:
   VERSION: 0.0.1
 
 jobs:
-  test:
-    name: Test (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            artifact: superc-linux-amd64
-          - os: macos-latest
-            artifact: superc-macos-amd64
-          - os: windows-latest
-            artifact: superc-windows-amd64.exe
-
+  test-linux:
+    name: Test Linux (amd64)
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Setup build environment (Linux)
-        if: runner.os == 'Linux'
+      - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential make gcc clang
-
-      - name: Setup build environment (macOS)
-        if: runner.os == 'macOS'
-        run: |
-          brew install make gcc
-
-      - name: Setup build environment (Windows)
-        if: runner.os == 'Windows'
-        run: |
-          choco install make -y
-          echo "C:/ProgramData/chocolatey/bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          sudo apt-get install -y build-essential make gcc clang dpkg-dev rpm
 
       - name: Build
-        run: make -j$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
-        shell: bash
+        run: make -j$(nproc)
 
       - name: Run tests
         run: make test
-        shell: bash
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.artifact }}
-          path: |
-            build/bin/superc*
+          name: superc-linux-amd64
+          path: build/bin/superc*
           retention-days: 7
 
-  test-arm64:
-    name: Test ARM64 (Linux)
+  test-linux-arm64:
+    name: Test Linux (ARM64)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -86,22 +60,79 @@ jobs:
       - name: Build for ARM64
         env:
           CC: aarch64-linux-gnu-gcc
-          CFLAGS: -static
+          CFLAGS: -static -std=c11 -Wall -Wextra -Wpedantic -Werror -Wno-unused-parameter -Wno-unused-variable -Isrc -DVERSION="${{ env.VERSION }}"
+          LDFLAGS: -static -lm
         run: |
           make clean
-          make -j$(nproc) CC=aarch64-linux-gnu-gcc CFLAGS="-static"
+          make -j$(nproc)
 
-      - name: Upload ARM64 artifact
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: superc-linux-arm64
-          path: |
-            build/bin/superc*
+          path: build/bin/superc*
+          retention-days: 7
+
+  test-macos:
+    name: Test macOS (amd64)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          brew install make gcc
+
+      - name: Build
+        run: make -j$(sysctl -n hw.ncpu)
+
+      - name: Run tests
+        run: make test
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: superc-macos-amd64
+          path: build/bin/superc*
+          retention-days: 7
+
+  test-windows:
+    name: Test Windows (amd64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup MSYS2
+        uses: msys2/setup-msys2@v2
+        with:
+          update: true
+          install: make gcc mingw-w64-x86_64-toolchain
+
+      - name: Build
+        shell: msys2 {0}
+        run: |
+          make -j$(nproc)
+
+      - name: Run tests
+        shell: msys2 {0}
+        run: make test
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: superc-windows-amd64.exe
+          path: build/bin/superc*
           retention-days: 7
 
   release:
     name: Create Release
-    needs: [test, test-arm64]
+    needs: [test-linux, test-linux-arm64, test-macos, test-windows]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
@@ -261,4 +292,3 @@ jobs:
       - name: Update Homebrew formula
         run: |
           echo "Homebrew formula update would go here"
-        # 示例：使用 homebrew-action 更新 tap 仓库

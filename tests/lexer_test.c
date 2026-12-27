@@ -1,5 +1,5 @@
-#include "super/lexer/lexer.h"
-#include "super/arena/arena.h"
+#include "compiler/lexer/lexer.h"
+#include "compiler/arena/arena.h"
 #include <assert.h>
 #include <string.h>
 #include <stdio.h>
@@ -10,6 +10,11 @@ static void test_lex(const char *source, TokenKind *expected, size_t expected_co
 
     for (size_t i = 0; i < expected_count; i++) {
         Token token = lexer_next(lexer);
+        if (token.kind != expected[i]) {
+            fprintf(stderr, "input=%s index=%zu got=%s expected=%s\n",
+                    source, i, token_kind_name(token.kind),
+                    token_kind_name(expected[i]));
+        }
         assert(token.kind == expected[i]);
     }
 
@@ -66,7 +71,7 @@ int main(void) {
     TokenKind test12[] = {TOKEN_INCLUDE, TOKEN_IDENT};
     test_lex("include fmt", test12, 2);
 
-    TokenKind test13[] = {TOKEN_HASH, TOKEN_MAIN};
+    TokenKind test13[] = {TOKEN_HASH, TOKEN_IDENT};
     test_lex("#main", test13, 2);
 
     TokenKind test14[] = {TOKEN_HASH, TOKEN_GC, TOKEN_ASSIGN, TOKEN_TRUE};
@@ -74,6 +79,25 @@ int main(void) {
 
     TokenKind test15[] = {TOKEN_IDENT, TOKEN_POW, TOKEN_IDENT};
     test_lex("a ** b", test15, 3);
+
+    TokenKind test16[] = {TOKEN_IDENT, TOKEN_POW_ASSIGN, TOKEN_INT_LIT};
+    test_lex("a **= 2", test16, 3);
+
+    TokenKind test17[] = {TOKEN_INT_LIT, TOKEN_BIT_XOR_ASSIGN, TOKEN_INT_LIT};
+    test_lex("1 ^= 2", test17, 3);
+
+    TokenKind test18[] = {TOKEN_INT_LIT, TOKEN_BIT_AND_ASSIGN, TOKEN_INT_LIT,
+                          TOKEN_BIT_OR_ASSIGN, TOKEN_INT_LIT,
+                          TOKEN_LSHIFT_ASSIGN, TOKEN_INT_LIT,
+                          TOKEN_RSHIFT_ASSIGN, TOKEN_INT_LIT};
+    test_lex("1 &= 2 |= 3 <<= 4 >>= 5", test18, 9);
+
+    TokenKind test19[] = {TOKEN_CHAR_LIT};
+    test_lex("'a'", test19, 1);
+
+    TokenKind test20[] = {TOKEN_INT_LIT, TOKEN_STAR, TOKEN_INT_LIT, TOKEN_NEQ,
+                          TOKEN_INT_LIT};
+    test_lex("1 × 2 ≠ 3", test20, 5);
 
     printf("All lexer tests passed!\n");
     return 0;

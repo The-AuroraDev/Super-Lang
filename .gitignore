@@ -1,6 +1,7 @@
 # Build artifacts
 build/
 *.o
+*.d
 *.a
 *.so
 *.dylib
@@ -24,8 +25,18 @@ meson-logs/
 .DS_Store
 Thumbs.db
 
-# Test outputs
+# Test / coverage / analysis outputs
 test_output/
+core
+core.*
+*.gcda
+*.gcno
+*.profraw
+compile_commands.json
+
+# Release packaging outputs (CI)
+dist/
+release/
 
 # AI docs (internal)
 AI docs/
