@@ -106,7 +106,8 @@ COMPILER_SRCS = $(ARENA_SRCS) $(TOKEN_SRCS) $(LEXER_SRCS) $(AST_SRCS) \
                 $(PARSER_SRCS) $(SEMA_SRCS) $(CODEGEN_SRCS) $(DRIVER_SRCS)
 
 # --- Layer 2: runtime & stdlib (independent of compiler) ---
-RUNTIME_SRCS = $(RUNTIME_DIR)/runtime.c \
+RUNTIME_SRCS = $(RUNTIME_DIR)/memory.c \
+               $(RUNTIME_DIR)/io.c \
                $(RUNTIME_DIR)/channel.c \
                $(RUNTIME_DIR)/interface.c
 
