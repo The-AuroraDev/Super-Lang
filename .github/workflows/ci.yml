@@ -37,7 +37,7 @@ jobs:
         run: make test
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: superc-linux-amd64
           path: build/bin/superc*
@@ -67,7 +67,7 @@ jobs:
           make -j$(nproc)
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: superc-linux-arm64
           path: build/bin/superc*
@@ -93,7 +93,7 @@ jobs:
         run: make test
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: superc-macos-amd64
           path: build/bin/superc*
@@ -124,7 +124,7 @@ jobs:
         run: make test
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: superc-windows-amd64.exe
           path: build/bin/superc*
