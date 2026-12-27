@@ -76,7 +76,17 @@ LEXER_SRCS = $(COMPILER_DIR)/lexer/lexer.c
 AST_SRCS = $(COMPILER_DIR)/ast/ast.c \
            $(COMPILER_DIR)/ast/ast_print.c
 
-PARSER_SRCS = $(COMPILER_DIR)/parser/parser.c
+PARSER_SRCS = $(COMPILER_DIR)/parser/parser.c \
+              $(COMPILER_DIR)/parser/parser_core.c \
+              $(COMPILER_DIR)/parser/parser_type.c \
+              $(COMPILER_DIR)/parser/parser_decl.c \
+              $(COMPILER_DIR)/parser/parser_stmt.c \
+              $(COMPILER_DIR)/parser/parser_expr.c \
+              $(COMPILER_DIR)/parser/parser_core.c \
+              $(COMPILER_DIR)/parser/parser_type.c \
+              $(COMPILER_DIR)/parser/parser_decl.c \
+              $(COMPILER_DIR)/parser/parser_stmt.c \
+              $(COMPILER_DIR)/parser/parser_expr.c
 
 SEMA_SRCS = $(COMPILER_DIR)/sema/sema.c \
             $(COMPILER_DIR)/sema/symbol_table.c \
