@@ -117,7 +117,9 @@ STDLIB_SRCS = $(STDLIB_DIR)/fmt/fmt.c \
               $(STDLIB_DIR)/math/math.c
 
 # --- Layer 3: CLI (depends on compiler driver only) ---
-CLI_SRCS = $(CLI_DIR)/cli.c
+CLI_SRCS = $(CLI_DIR)/cli_parse.c \
+           $(CLI_DIR)/cli_execute.c \
+           $(CLI_DIR)/cli_help.c
 
 # --- Layer 4: executable entry points ---
 SUPERC_OBJ = $(OBJ_DIR)/cmd/superc/main.o
